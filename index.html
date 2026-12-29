@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mental Health Score Predictor</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <header class="masthead">
+    <div class="wrap">
+      <h1>Mental Health Score Predictor</h1>
+      <p>Estimates a student’s mental health score from lifestyle and social media usage data using a machine learning model.</p>
+    </div>
+  </header>
+
+  <main class="wrap layout">
+    <form id="predict-form" class="card form" novalidate>
+        <section class="group">
+          <h2>About you</h2>
+          <p class="group-desc">Basic details about the student.</p>
+          <div class="grid">
+          <div class="field">
+            <label for="age">Age</label>
+            <input type="number" id="age" name="age" min="10" max="100" step="1" inputmode="numeric" placeholder="e.g. 20" required aria-describedby="age-hint age-error">
+            <p class="hint" id="age-hint">Whole number from 10 to 100.</p>
+            <p class="error" id="age-error"></p>
+          </div>
+          <div class="field">
+            <label for="academic_level">Academic level</label>
+            <select id="academic_level" name="academic_level" required aria-describedby="academic_level-hint academic_level-error">
+              <option value="">Select one</option>
+              <option value="High School">High School</option>
+              <option value="Undergraduate">Undergraduate</option>
+              <option value="Graduate">Graduate</option>
+            </select>
+            <p class="hint" id="academic_level-hint">Your current level of study.</p>
+            <p class="error" id="academic_level-error"></p>
+          </div>
+          <div class="field">
+            <label for="country">Country</label>
+            <select id="country" name="country" required aria-describedby="country-hint country-error">
+              <option value="">Select one</option>
+              <option value="Australia">Australia</option>
+              <option value="Canada">Canada</option>
+              <option value="France">France</option>
+              <option value="Germany">Germany</option>
+              <option value="India">India</option>
+              <option value="Mexico">Mexico</option>
+              <option value="Turkey">Turkey</option>
+              <option value="UK">UK</option>
+              <option value="USA">USA</option>
+              <option value="Other">Other</option>
+            </select>
+            <p class="hint" id="country-hint">Choose “Other” if yours is not listed.</p>
+            <p class="error" id="country-error"></p>
+          </div>
+          <fieldset class="field wide" id="gender" aria-describedby="gender-hint gender-error">
+            <legend>Gender</legend>
+            <div class="pills">
+              <label class="pill"><input type="radio" name="gender" value="Female" required><span>Female</span></label>
+              <label class="pill"><input type="radio" name="gender" value="Male" required><span>Male</span></label>
+            </div>
+            <p class="hint" id="gender-hint">The options the model was trained on.</p>
+            <p class="error" id="gender-error"></p>
+          </fieldset>
+          </div>
+        </section>
+
+        <section class="group">
+          <h2>Social media use</h2>
+          <p class="group-desc">How you use your phone and apps on a typical day.</p>
+          <div class="grid">
+          <div class="field">
+            <label for="most_used_platform">Most used platform</label>
+            <select id="most_used_platform" name="most_used_platform" required aria-describedby="most_used_platform-hint most_used_platform-error">
+              <option value="">Select one</option>
+              <option value="Facebook">Facebook</option>
+              <option value="Instagram">Instagram</option>
+              <option value="KakaoTalk">KakaoTalk</option>
+              <option value="LINE">LINE</option>
+              <option value="LinkedIn">LinkedIn</option>
+              <option value="Snapchat">Snapchat</option>
+              <option value="TikTok">TikTok</option>
+              <option value="Twitter">Twitter</option>
+              <option value="VKontakte">VKontakte</option>
+              <option value="WeChat">WeChat</option>
+              <option value="WhatsApp">WhatsApp</option>
+              <option value="YouTube">YouTube</option>
+            </select>
+            <p class="hint" id="most_used_platform-hint">The app you spend the most time on.</p>
+            <p class="error" id="most_used_platform-error"></p>
+          </div>
+          <div class="field">
+            <label for="purpose_of_use">Main purpose of use</label>
+            <select id="purpose_of_use" name="purpose_of_use" required aria-describedby="purpose_of_use-hint purpose_of_use-error">
+              <option value="">Select one</option>
+              <option value="Education">Education</option>
+              <option value="Entertainment">Entertainment</option>
+              <option value="Networking">Networking</option>
+              <option value="News">News</option>
+            </select>
+            <p class="hint" id="purpose_of_use-hint">Why you mostly use it.</p>
+            <p class="error" id="purpose_of_use-error"></p>
+          </div>
+          <div class="field">
+            <label for="avg_daily_usage_hours"><span class="dot dot-screen" aria-hidden="true"></span>Daily social media use (hours)</label>
+            <input type="number" id="avg_daily_usage_hours" name="avg_daily_usage_hours" min="0" max="24" step="any" inputmode="decimal" placeholder="e.g. 4.5" required aria-describedby="avg_daily_usage_hours-hint avg_daily_usage_hours-error">
+            <p class="hint" id="avg_daily_usage_hours-hint">From 0 to 24. Decimals are fine.</p>
+            <p class="error" id="avg_daily_usage_hours-error"></p>
+          </div>
+          <div class="field">
+            <label for="daily_unlocks">Phone unlocks per day</label>
+            <input type="number" id="daily_unlocks" name="daily_unlocks" min="0" step="1" inputmode="numeric" placeholder="e.g. 150" required aria-describedby="daily_unlocks-hint daily_unlocks-error">
+            <p class="hint" id="daily_unlocks-hint">Whole number, 0 or more.</p>
+            <p class="error" id="daily_unlocks-error"></p>
+          </div>
+          </div>
+        </section>
+
+        <section class="group">
+          <h2>Daily routine</h2>
+          <p class="group-desc">Typical hours for one day.</p>
+          <div class="grid">
+          <div class="field">
+            <label for="sleep_hours_per_night"><span class="dot dot-sleep" aria-hidden="true"></span>Sleep per night (hours)</label>
+            <input type="number" id="sleep_hours_per_night" name="sleep_hours_per_night" min="0" max="24" step="any" inputmode="decimal" placeholder="e.g. 7" required aria-describedby="sleep_hours_per_night-hint sleep_hours_per_night-error">
+            <p class="hint" id="sleep_hours_per_night-hint">From 0 to 24.</p>
+            <p class="error" id="sleep_hours_per_night-error"></p>
+          </div>
+          <div class="field">
+            <label for="study_hours"><span class="dot dot-study" aria-hidden="true"></span>Study time per day (hours)</label>
+            <input type="number" id="study_hours" name="study_hours" min="0" max="24" step="any" inputmode="decimal" placeholder="e.g. 3" required aria-describedby="study_hours-hint study_hours-error">
+            <p class="hint" id="study_hours-hint">From 0 to 24.</p>
+            <p class="error" id="study_hours-error"></p>
+          </div>
+          <div class="field">
+            <label for="physical_activity_hours"><span class="dot dot-activity" aria-hidden="true"></span>Physical activity per day (hours)</label>
+            <input type="number" id="physical_activity_hours" name="physical_activity_hours" min="0" max="24" step="any" inputmode="decimal" placeholder="e.g. 1.5" required aria-describedby="physical_activity_hours-hint physical_activity_hours-error">
+            <p class="hint" id="physical_activity_hours-hint">From 0 to 24.</p>
+            <p class="error" id="physical_activity_hours-error"></p>
+          </div>
+          <fieldset class="field wide" id="stress_level" aria-describedby="stress_level-hint stress_level-error">
+            <legend>Stress level</legend>
+            <div class="pills">
+              <label class="pill"><input type="radio" name="stress_level" value="Low" required><span>Low</span></label>
+              <label class="pill"><input type="radio" name="stress_level" value="Medium" required><span>Medium</span></label>
+              <label class="pill"><input type="radio" name="stress_level" value="High" required><span>High</span></label>
+              <label class="pill"><input type="radio" name="stress_level" value="Very High" required><span>Very High</span></label>
+            </div>
+            <p class="hint" id="stress_level-hint">How stressed you usually feel.</p>
+            <p class="error" id="stress_level-error"></p>
+          </fieldset>
+          </div>
+        </section>
+
+      <div class="actions">
+        <button type="submit" class="btn primary" id="submit-btn">
+          <span class="spinner" aria-hidden="true"></span>
+          <span id="submit-text">Predict Mental Health Score</span>
+        </button>
+        <button type="reset" class="btn secondary">Reset form</button>
+      </div>
+      <p class="status" id="form-status" role="status" aria-live="polite"></p>
+    </form>
+
+    <aside class="side">
+      <section class="card day" aria-labelledby="day-title">
+        <h2 id="day-title">Your 24 hours</h2>
+        <div class="day-bar" aria-hidden="true">
+          <span class="seg seg-sleep" data-field="sleep_hours_per_night"></span>
+          <span class="seg seg-study" data-field="study_hours"></span>
+          <span class="seg seg-screen" data-field="avg_daily_usage_hours"></span>
+          <span class="seg seg-activity" data-field="physical_activity_hours"></span>
+        </div>
+        <div class="day-scale" aria-hidden="true"><span>0 h</span><span>12 h</span><span>24 h</span></div>
+        <ul class="legend">
+          <li><span class="dot dot-sleep"></span>Sleep <b data-value="sleep_hours_per_night">–</b></li>
+          <li><span class="dot dot-study"></span>Study <b data-value="study_hours">–</b></li>
+          <li><span class="dot dot-screen"></span>Social media <b data-value="avg_daily_usage_hours">–</b></li>
+          <li><span class="dot dot-activity"></span>Activity <b data-value="physical_activity_hours">–</b></li>
+        </ul>
+        <p class="hint" id="day-note">Fill in your hours to see how your day adds up.</p>
+      </section>
+
+      <section class="card result" id="result" data-state="empty" aria-live="polite" tabindex="-1">
+        <div class="view view-empty">
+          <h2>Your result</h2>
+          <p>Complete the form and select “Predict Mental Health Score”.</p>
+        </div>
+        <div class="view view-loading">
+          <span class="spinner large" aria-hidden="true"></span>
+          <p>Asking the model…</p>
+        </div>
+        <div class="view view-success">
+          <h2>Predicted mental health score</h2>
+          <p class="score" id="score"></p>
+          <p class="stale" id="stale" hidden>You have changed the form since this prediction. Predict again to update it.</p>
+          <p class="disclaimer">This is a machine learning estimate, not a medical diagnosis.</p>
+          <button type="button" class="btn light" id="again-btn">Make another prediction</button>
+        </div>
+        <div class="view view-error">
+          <h2>Prediction failed</h2>
+          <p id="error-message"></p>
+          <button type="button" class="btn secondary" id="retry-btn">Try again</button>
+        </div>
+      </section>
+    </aside>
+  </main>
+
+  <footer class="wrap">
+    <p>For education only. If you are struggling, please talk to someone you trust or a qualified professional.</p>
+  </footer>
+</body>
+</html>
