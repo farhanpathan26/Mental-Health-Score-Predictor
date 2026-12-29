@@ -3,7 +3,7 @@
 // the laptop's network IP (e.g. from a phone), the same IP is used for the API.
 const pageHost = window.location.hostname;
 const API_HOST = !pageHost || pageHost === "localhost" ? "127.0.0.1" : pageHost;
-const API_URL = `http://${API_HOST}:8000/predict`;
+const API_URL = "https://mental-health-score-predictor-1-lgu4.onrender.com/predict";
 const TIMEOUT_MS = 15000;
 
 // ---------- Field rules (mirror the StudentData Pydantic model) ----------
