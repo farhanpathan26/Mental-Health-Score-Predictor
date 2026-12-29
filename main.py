@@ -10,13 +10,20 @@ top_countries = ['Other', 'India', 'USA', 'Canada', 'Australia', 'UK', 'Germany'
 
 app = FastAPI()
 
-# Allow the frontend (served on port 5500) to call this API from the browser
+
+# Allow the deployed frontend and local development
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=['http://127.0.0.1:5500', 'http://localhost:5500'],
-    allow_methods=['GET', 'POST'],
-    allow_headers=['Content-Type'],
+    allow_origins=[
+        "https://mental-health-score-predictor-2-9usb.onrender.com",
+        "http://127.0.0.1:5500",
+        "http://localhost:5500",
+    ],
+    allow_credentials=False,
+    allow_methods=["GET", "POST", "OPTIONS"],
+    allow_headers=["Content-Type"],
 )
+
 
 
 #A first Pydantic Model
